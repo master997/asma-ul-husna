@@ -150,128 +150,149 @@
   <main id="main"></main>
   <nav id="nav">
     <button class="tab active" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Today</button>
-    <button class="tab" data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>The Book</button>
+    <button class="tab" data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>The 99</button>
     <button class="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
   </nav>
 </div>
 
 <script>
-/* ====== Names in the order of Jinan Yousef, "Reflecting on the Names of Allah" ======
-   n = author's sequence number. ch = chapter. Meanings/scenarios/du'as are concise
-   summaries written for this app, consistent with mainstream scholarship (not quotes). 
+/* ====== The 99 Names, in the canonical order of Jāmiʿ al-Tirmidhī 3507 ======
+   This is the widely circulated enumeration. Scholars note the list itself is
+   most likely a narrator's addition rather than prophetic text; the hadith
+   affirming ninety-nine names is sound regardless.
+   n = position in that list, 1–99. ch/theme = thematic grouping used only for
+   browsing — the canonical order is never reordered.
+   Meanings/scenarios/du'as are concise summaries written for this app,
+   consistent with mainstream scholarship (not quotes).
    dua uses {X} where the name goes. */
 const NAMES = [
- {n:1, ch:1, theme:"The Guide", ar:"الهَادِي", tr:"Al-Hādī", en:"The Guide", note:"He guides hearts to the truth and shows the way to every good.", scen:"You feel lost about which path to take in life.", dua:"O {X}, guide my heart to what pleases You."},
- {n:2, ch:1, theme:"The Guide", ar:"الرَّشِيد", tr:"Al-Rashīd", en:"The Guide to What Is Right", note:"He directs every affair to its right and sound outcome, never erring.", scen:"You need your affairs steered to a sound outcome.", dua:"O {X}, direct my affairs to what is right."},
- {n:3, ch:2, theme:"The Lord", ar:"الرَّبّ", tr:"Al-Rabb", en:"The Lord, Nurturer", note:"The Lord who creates, owns, nurtures and sustains, raising creation stage by stage.", scen:"You reflect on how you've been raised and provided for, stage by stage.", dua:"My {X}, nurture me as You have always nurtured me."},
- {n:4, ch:3, theme:"Mercy", ar:"الرَّحْمَٰن", tr:"Al-Raḥmān", en:"The Most Compassionate", note:"His vast mercy embraces all of creation in this life, without exception.", scen:"You see mercy covering all creation, even those who turn away.", dua:"O {X}, envelop me in Your vast mercy."},
- {n:5, ch:3, theme:"Mercy", ar:"الرَّحِيم", tr:"Al-Raḥīm", en:"The Most Merciful", note:"A special, perfected mercy reserved for the believers, especially in the next life.", scen:"You seek the special mercy Allah keeps for the believers.", dua:"O {X}, have mercy on me on the Day I meet You."},
- {n:6, ch:3, theme:"Mercy", ar:"الرَّؤُوف", tr:"Al-Ra'ūf", en:"The Most Kind", note:"Tender, gentle compassion that spares His servants hardship.", scen:"You notice how gently a hardship was lifted from you.", dua:"O {X}, be tender with me in my weakness."},
- {n:7, ch:4, theme:"Sovereignty", ar:"المَلِك", tr:"Al-Malik", en:"The King, Sovereign", note:"The King whose dominion over all things is real and absolute.", scen:"Worldly powers seem to control everything around you.", dua:"O {X}, all dominion is Yours — decree good for me."},
- {n:8, ch:4, theme:"Sovereignty", ar:"المَلِيك", tr:"Al-Malīk", en:"The Sovereign", note:"An intensified form stressing the utter perfection of His kingship.", scen:"You want to remember whose kingship is truly perfect.", dua:"O {X}, seat me in truth near You."},
- {n:9, ch:4, theme:"Sovereignty", ar:"مَالِكُ المُلْك", tr:"Mālik al-Mulk", en:"Master of All Dominion", note:"Owner of all dominion, granting and withdrawing power exactly as He wills.", scen:"Someone gains power and another loses it overnight.", dua:"O {X}, grant me from Your dominion what is good for me."},
- {n:10, ch:5, theme:"The Provider", ar:"الرَّزَّاق", tr:"Al-Razzāq", en:"The Provider", note:"He provides for every creature, again and again — sustenance of body and soul.", scen:"You worry about money, work, or what tomorrow will bring.", dua:"O {X}, provide for me from where I do not expect."},
- {n:11, ch:6, theme:"The Bestower of Gifts", ar:"الوَهَّاب", tr:"Al-Wahhāb", en:"The Bestower of Gifts", note:"He gives freely and continually, expecting nothing in return.", scen:"A blessing reaches you that you never earned or asked for.", dua:"O {X}, grant me mercy from Yourself."},
- {n:12, ch:7, theme:"Justice and Equity", ar:"العَدْل", tr:"Al-ʿAdl", en:"The Utterly Just", note:"Pure justice — He never wrongs anyone by even an atom's weight.", scen:"You've been wronged and no one seems to notice.", dua:"O {X}, I entrust my grievance to Your justice."},
- {n:13, ch:7, theme:"Justice and Equity", ar:"المُقْسِط", tr:"Al-Muqsiṭ", en:"The Equitable", note:"He establishes fairness and gives every party its full, balanced right.", scen:"You must divide something fairly between people.", dua:"O {X}, help me be just, as You love the just."},
- {n:14, ch:8, theme:"Appreciation and Giving", ar:"الشَّكُور", tr:"Al-Shakūr", en:"The Most Appreciative", note:"He rewards small deeds with vast generosity and appreciates His servants.", scen:"Your small good deed feels too little to matter.", dua:"O {X}, accept my little and multiply it."},
- {n:15, ch:9, theme:"The Holy, The Pure", ar:"القُدُّوس", tr:"Al-Quddūs", en:"The Most Holy", note:"Utterly pure and holy, free of every flaw the mind could imagine.", scen:"You want to clear your idea of God from every flaw.", dua:"O {X}, purify my heart as You are pure."},
- {n:16, ch:10, theme:"Peace", ar:"السَّلَام", tr:"Al-Salām", en:"The Source of Peace", note:"The source of peace and safety, free of all deficiency.", scen:"Anxiety fills you and you crave inner safety.", dua:"O {X}, grant me peace within and without."},
- {n:17, ch:11, theme:"Security", ar:"المُؤْمِن", tr:"Al-Mu'min", en:"The Granter of Security", note:"He grants security to the heart and confirms His messengers with proof.", scen:"Fear grips you and you need real security.", dua:"O {X}, make me safe from what I fear."},
- {n:18, ch:12, theme:"Complete Control", ar:"المُهَيْمِن", tr:"Al-Muhaymin", en:"The Watchful, In Control", note:"In complete control, watching over and preserving all that exists.", scen:"Events feel chaotic, as if no one is in charge.", dua:"O {X}, You oversee all things — watch over me."},
- {n:19, ch:13, theme:"Strength from Dignity", ar:"العَزِيز", tr:"Al-ʿAzīz", en:"The Mighty", note:"Mighty and invincible — a strength rooted in honour and dignity.", scen:"You feel humiliated and drained of dignity.", dua:"O {X}, honour me with strength through You."},
- {n:20, ch:14, theme:"Mending the Broken", ar:"الجَبَّار", tr:"Al-Jabbār", en:"The Compeller, Restorer", note:"He mends what is broken and His will prevails over all.", scen:"Your heart is broken and needs mending.", dua:"O {X}, mend what is broken in me."},
- {n:21, ch:15, theme:"God Is Greater", ar:"الكَبِير", tr:"Al-Kabīr", en:"The Most Great", note:"Greater than all things; everything beside Him is small.", scen:"A problem looks bigger than everything else in your life.", dua:"O {X}, You are greater than all that I fear."},
- {n:22, ch:15, theme:"God Is Greater", ar:"المُتَكَبِّر", tr:"Al-Mutakabbir", en:"The Supremely Great", note:"Possessor of true greatness; pride and majesty belong to Him alone.", scen:"You catch pride creeping into your heart.", dua:"O {X}, greatness is Yours alone — keep me humble."},
- {n:23, ch:16, theme:"Creating & Fashioning", ar:"الخَالِق", tr:"Al-Khāliq", en:"The Creator", note:"He brings all things into being from nothing, by perfect design.", scen:"You marvel at how everything was measured and made.", dua:"O {X}, You created me — so guide me."},
- {n:24, ch:16, theme:"Creating & Fashioning", ar:"البَارِئ", tr:"Al-Bāri'", en:"The Originator", note:"He makes creation distinct and flawless, free of imperfection.", scen:"You reflect that you were made distinct, free of defect.", dua:"O {X}, perfect my form and my soul."},
- {n:25, ch:16, theme:"Creating & Fashioning", ar:"المُصَوِّر", tr:"Al-Muṣawwir", en:"The Fashioner of Forms", note:"He shapes every creature in the form He wills.", scen:"You question how you were shaped and formed.", dua:"O {X}, You fashioned my form — beautify my character."},
- {n:26, ch:17, theme:"Subtle and Kind", ar:"اللَّطِيف", tr:"Al-Laṭīf", en:"The Subtle, The Gentle", note:"Gentle and subtle, reaching His servants with kindness in unseen ways.", scen:"Help arrives subtly, from a door you never saw.", dua:"O {X}, be subtle and kind in what You decree for me."},
- {n:27, ch:17, theme:"Subtle and Kind", ar:"الرَّفِيق", tr:"Al-Rafīq", en:"The Gentle Companion", note:"The Kind One who acts with gentleness and loves gentleness in all things.", scen:"You're rushing and forcing things harshly.", dua:"O {X}, teach me gentleness in all my affairs."},
- {n:28, ch:18, theme:"The One and Only", ar:"الوَاحِد", tr:"Al-Wāḥid", en:"The One", note:"One in His essence, with no second and no partner.", scen:"Many things compete for your heart's devotion.", dua:"O {X}, unify my heart upon You alone."},
- {n:29, ch:18, theme:"The One and Only", ar:"الأَحَد", tr:"Al-Aḥad", en:"The Unique, Indivisible", note:"Uniquely One — utterly indivisible, beyond all comparison.", scen:"You reflect that nothing resembles Him at all.", dua:"O {X}, You alone are my Lord, uniquely One."},
- {n:30, ch:19, theme:"Refuge", ar:"الصَّمَد", tr:"Al-Ṣamad", en:"The Eternal Refuge", note:"The eternal refuge to whom all turn in need, who Himself needs no one.", scen:"Everyone you leaned on has let you down.", dua:"O {X}, I turn to You — the refuge who never fails."},
- {n:31, ch:20, theme:"Domination", ar:"القَاهِر", tr:"Al-Qāhir", en:"The Subduer", note:"The Subduer above His servants; all submit before Him.", scen:"A wrong seems to prevail unchecked around you.", dua:"O {X}, subdue what harms me and my faith."},
- {n:32, ch:20, theme:"Domination", ar:"القَهَّار", tr:"Al-Qahhār", en:"The All-Subduing", note:"His power overwhelms everything utterly; nothing escapes it.", scen:"You remember that every force ultimately submits to Him.", dua:"O {X}, subdue my nafs to Your obedience."},
- {n:33, ch:21, theme:"Closer Than Yourself", ar:"القَرِيب", tr:"Al-Qarīb", en:"The Near", note:"Nearer to you than your own self, hearing every call.", scen:"You feel far from Allah, as if He wouldn't hear you.", dua:"O {X}, You are near — draw me nearer to You."},
- {n:34, ch:21, theme:"Closer Than Yourself", ar:"المُجِيب", tr:"Al-Mujīb", en:"The Responsive", note:"He answers the one who calls and responds to the one in need.", scen:"You've prayed long and await an answer.", dua:"O {X}, answer my call as You promised."},
- {n:35, ch:22, theme:"Turning Back", ar:"التَّوَّاب", tr:"Al-Tawwāb", en:"Acceptor of Repentance", note:"He turns again and again to the repentant, accepting their return.", scen:"You fell into the same sin yet again and want to return.", dua:"O {X}, accept my return, however often I fall."},
- {n:36, ch:23, theme:"God's Cover of Forgiveness", ar:"غَافِرُ الذَّنب", tr:"Ghāfir al-Dhanb", en:"Forgiver of Sin", note:"The Forgiver of sin, who pardons the wrongdoer who turns to Him.", scen:"One specific sin sits heavy on your conscience.", dua:"O {X}, forgive this sin of mine."},
- {n:37, ch:23, theme:"God's Cover of Forgiveness", ar:"الغَفُور", tr:"Al-Ghafūr", en:"The All-Forgiving", note:"He forgives deeply, covering sin and erasing its trace.", scen:"You need a sin erased completely, trace and all.", dua:"O {X}, cover my sins and erase their trace."},
- {n:38, ch:23, theme:"God's Cover of Forgiveness", ar:"الغَفَّار", tr:"Al-Ghaffār", en:"The Ever-Forgiving", note:"He forgives repeatedly, veiling sins however often they return.", scen:"You keep repeating a fault and feel beyond forgiveness.", dua:"O {X}, forgive me again, as You always forgive."},
- {n:39, ch:24, theme:"Knowledge & Wisdom", ar:"العَلِيم", tr:"Al-ʿAlīm", en:"The All-Knowing", note:"His knowledge encompasses all things — the seen and the hidden.", scen:"No one knows your situation fully — but He does.", dua:"O {X}, You know my state without my telling."},
- {n:40, ch:24, theme:"Knowledge & Wisdom", ar:"الحَكِيم", tr:"Al-Ḥakīm", en:"The All-Wise", note:"He places everything perfectly; there is wisdom in all He decrees.", scen:"A decree makes no sense to you right now.", dua:"O {X}, grant me trust in Your wisdom."},
- {n:41, ch:24, theme:"Knowledge & Wisdom", ar:"الخَبِير", tr:"Al-Khabīr", en:"The All-Aware", note:"He knows the inner reality behind all that happens.", scen:"You wonder about the hidden reality behind events.", dua:"O {X}, You know the inside of my affair — choose for me."},
- {n:42, ch:24, theme:"Knowledge & Wisdom", ar:"عَالِمُ الغَيْبِ وَالشَّهَادَة", tr:"ʿĀlim al-Ghayb wa al-Shahādah", en:"Knower of Unseen & Witnessed", note:"Knower of both the unseen and the witnessed — nothing escapes Him.", scen:"The unseen future frightens you.", dua:"O {X}, suffice me in what I cannot see."},
- {n:43, ch:25, theme:"The Judge", ar:"الحَكَم", tr:"Al-Ḥakam", en:"The Judge", note:"The Judge whose ruling is final and perfectly just.", scen:"A dispute cannot be settled fairly by anyone around you.", dua:"O {X}, judge between us with truth."},
- {n:44, ch:26, theme:"The Most High", ar:"العَلِيّ", tr:"Al-ʿAliyy", en:"The High", note:"The High, exalted above His creation in every way.", scen:"You raise your gaze above all worldly ranks.", dua:"O {X}, elevate me in Your sight."},
- {n:45, ch:26, theme:"The Most High", ar:"الأَعْلَى", tr:"Al-Aʿlā", en:"The Most High", note:"Beyond all height, rank, and majesty — glorified in sujūd.", scen:"In sujūd you glorify Him as the Most High.", dua:"O {X}, I glorify You in my lowest position — raise me."},
- {n:46, ch:26, theme:"The Most High", ar:"المُتَعَالِي", tr:"Al-Mutaʿālī", en:"The Self-Exalted", note:"Far exalted above any flaw or limit creation could ascribe to Him.", scen:"You reject every unworthy idea attributed to Him.", dua:"O {X}, exalted are You above all they ascribe."},
- {n:47, ch:26, theme:"The Most High", ar:"العَظِيم", tr:"Al-ʿAẓīm", en:"The Magnificent", note:"Magnificent beyond grasp; glorified in rukūʿ.", scen:"In rukūʿ you recall His sheer magnitude.", dua:"O {X}, nothing is too great for You — relieve my burden."},
- {n:48, ch:27, theme:"Grace", ar:"الحَيِيّ", tr:"Al-Ḥayiyy", en:"The Full of Grace", note:"Full of grace and modesty; generous in shielding and covering faults.", scen:"You raise your hands hoping they won't return empty.", dua:"O {X}, do not turn my hands away empty."},
- {n:49, ch:27, theme:"Grace", ar:"السِّتِّير", tr:"Al-Sittīr", en:"The Concealer of Faults", note:"He loves to veil faults and conceal His servants' sins.", scen:"You dread your faults being exposed to people.", dua:"O {X}, veil my faults in both worlds."},
- {n:50, ch:28, theme:"The Living, The Sustainer", ar:"الحَيّ", tr:"Al-Ḥayy", en:"The Ever-Living", note:"The Ever-Living, never touched by death, sleep, or decline.", scen:"Everything around you fades, sleeps, or dies.", dua:"O {X}, I depend on the One who never dies."},
- {n:51, ch:28, theme:"The Living, The Sustainer", ar:"القَيُّوم", tr:"Al-Qayyūm", en:"The Self-Sustaining", note:"Self-sustaining and sustaining all; existence itself stands by Him.", scen:"You can barely hold your own life together.", dua:"O Ḥayy, O {X}, by Your mercy I seek relief."},
- {n:52, ch:29, theme:"Praise and Glory", ar:"الحَمِيد", tr:"Al-Ḥamīd", en:"The Praiseworthy", note:"Worthy of all praise in His essence, names, and acts.", scen:"You look for the One deserving of every praise.", dua:"O {X}, make me among the ever-praising."},
- {n:53, ch:29, theme:"Praise and Glory", ar:"المَجِيد", tr:"Al-Majīd", en:"The Most Glorious", note:"Glorious and noble, abundant in honour and generosity.", scen:"You reflect on glory joined with generosity.", dua:"O {X}, honour me by Your glory."},
- {n:54, ch:30, theme:"Limitless Generosity", ar:"الكَرِيم", tr:"Al-Karīm", en:"The Most Generous", note:"He gives without being asked and forgives when fully able to punish.", scen:"You ask while knowing you deserve little.", dua:"O {X}, give me beyond what I deserve."},
- {n:55, ch:30, theme:"Limitless Generosity", ar:"الأَكْرَم", tr:"Al-Akram", en:"The Most Generous of All", note:"Boundless in honour and giving — who taught humanity what it knew not.", scen:"You seek knowledge you could never reach alone.", dua:"O {X}, increase me in beneficial knowledge."},
- {n:56, ch:31, theme:"The Light", ar:"النُّور", tr:"Al-Nūr", en:"The Light", note:"The Light of the heavens and earth, guiding hearts out of darkness.", scen:"Confusion darkens your heart and your path.", dua:"O {X}, place light in my heart and my path."},
- {n:57, ch:32, theme:"Forbearance & Patience", ar:"الحَلِيم", tr:"Al-Ḥalīm", en:"The Forbearing", note:"He does not rush to punish, patient with His servants' faults.", scen:"You slipped, yet no punishment rushed upon you.", dua:"O {X}, be forbearing with my shortcomings."},
- {n:58, ch:32, theme:"Forbearance & Patience", ar:"الصَّبُور", tr:"Al-Ṣabūr", en:"The Most Patient", note:"Patient beyond measure, never hasty in His response or decree.", scen:"You want to respond to provocation without haste.", dua:"O {X}, grant me patience that does not run out."},
- {n:59, ch:33, theme:"Withholder & Expander", ar:"القَابِض", tr:"Al-Qābiḍ", en:"The Withholder", note:"He withholds provision and life by perfect wisdom, never by neglect.", scen:"Provision tightens and doors seem to close.", dua:"O {X}, if You withhold, it is wisdom — content my heart."},
- {n:60, ch:33, theme:"Withholder & Expander", ar:"البَاسِط", tr:"Al-Bāsiṭ", en:"The Expander", note:"He expands provision, mercy, and ease to whom He wills.", scen:"Ease expands after a long constriction.", dua:"O {X}, expand for me my provision and my chest."},
- {n:61, ch:34, theme:"The Uniter", ar:"الجَامِع", tr:"Al-Jāmiʿ", en:"The Gatherer", note:"He unites what is scattered and will gather all creation on one Day.", scen:"Your family or community is scattered and divided.", dua:"O {X}, unite our hearts upon good."},
- {n:62, ch:35, theme:"All-Hearing, All-Seeing", ar:"السَّمِيع", tr:"Al-Samīʿ", en:"The All-Hearing", note:"He hears every voice and silent prayer, all at once, distinctly.", scen:"You whisper a need no human can hear.", dua:"O {X}, You hear my whisper — answer it."},
- {n:63, ch:35, theme:"All-Hearing, All-Seeing", ar:"البَصِير", tr:"Al-Baṣīr", en:"The All-Seeing", note:"He sees all things, however small, hidden, or far away.", scen:"You do good in secret that nobody sees.", dua:"O {X}, You see my deeds — accept them."},
- {n:64, ch:36, theme:"The Observant, The Witness", ar:"الرَّقِيب", tr:"Al-Raqīb", en:"The All-Observant", note:"He watches over all things constantly; nothing escapes His attention.", scen:"You're alone and tempted, with no one watching.", dua:"O {X}, make me mindful that You watch me."},
- {n:65, ch:36, theme:"The Observant, The Witness", ar:"الشَّهِيد", tr:"Al-Shahīd", en:"The Witness", note:"Present to all things, witnessing every act, open or secret.", scen:"You need a witness to what happened to you.", dua:"O {X}, You witness all — suffice me as witness."},
- {n:66, ch:37, theme:"The Truth", ar:"الحَقّ", tr:"Al-Ḥaqq", en:"The Truth", note:"The absolute Truth; His existence and word never fail.", scen:"Falsehood seems louder than truth everywhere.", dua:"O {X}, show me truth and make me follow it."},
- {n:67, ch:38, theme:"The Beautiful", ar:"الجَمِيل", tr:"Al-Jamīl", en:"The Beautiful", note:"Perfect in essence, names, and acts — and He loves beauty.", scen:"You notice beauty and trace it back to its source.", dua:"O {X}, beautify my inner and outer character."},
- {n:68, ch:39, theme:"The Loving", ar:"الوَدُود", tr:"Al-Wadūd", en:"The Most Loving", note:"He loves His righteous servants and is the source of all love.", scen:"You doubt you could ever be loved after your faults.", dua:"O {X}, place Your love in my heart."},
- {n:69, ch:40, theme:"The Self-Sufficient", ar:"الغَنِيّ", tr:"Al-Ghaniyy", en:"The Self-Sufficient", note:"Rich beyond all need; all creation is poor and dependent on Him.", scen:"You stand needy before the One who needs nothing.", dua:"O {X}, enrich me by You from all besides You."},
- {n:70, ch:41, theme:"The Vast", ar:"الوَاسِع", tr:"Al-Wāsiʿ", en:"The Vast, All-Encompassing", note:"Vast in mercy, knowledge, and giving — He never runs short.", scen:"Your need feels too big to even ask for.", dua:"O {X}, Your vastness encompasses my need — grant it."},
- {n:71, ch:42, theme:"The Reckoner, The Sufficient", ar:"الحَسِيب", tr:"Al-Ḥasīb", en:"The Reckoner, Sufficient", note:"He accounts for every deed and is enough for those who rely on Him.", scen:"People miscount your worth or your deeds.", dua:"O {X}, You are sufficient for me — ḥasbiya Allāh."},
- {n:72, ch:43, theme:"Power and Ability", ar:"القَادِر", tr:"Al-Qādir", en:"The Most Powerful", note:"He is able to do whatever He wills, whenever He wills.", scen:"Your situation looks impossible to change.", dua:"O {X}, nothing is beyond You — change my state."},
- {n:73, ch:43, theme:"Power and Ability", ar:"القَدِير", tr:"Al-Qadīr", en:"The Most Able", note:"An intensified form stressing the completeness of His power.", scen:"You recall His power over every single thing.", dua:"O {X}, You have power over all things — empower my good."},
- {n:74, ch:43, theme:"Power and Ability", ar:"المُقْتَدِر", tr:"Al-Muqtadir", en:"The Overpowering", note:"Absolute power that prevails; nothing can resist or escape it.", scen:"Overwhelming forces stand against what is right.", dua:"O {X}, overcome for me what I cannot."},
- {n:75, ch:44, theme:"Magnanimous & Bestower", ar:"الجَوَاد", tr:"Al-Jawād", en:"The Magnanimous", note:"He gives lavishly and continually, without ever being diminished.", scen:"You ask for a lot and worry it's too much.", dua:"O {X}, Your giving never runs out — give generously."},
- {n:76, ch:44, theme:"Magnanimous & Bestower", ar:"المَنَّان", tr:"Al-Mannān", en:"The Bestower of Favours", note:"Generous with favours before He is even asked.", scen:"Favours reached you before you even asked.", dua:"O {X}, bestow Your favour on me and mine."},
- {n:77, ch:45, theme:"Helper & Championer", ar:"النَّصِير", tr:"Al-Naṣīr", en:"The Helper", note:"The Helper who grants victory and support to His servants.", scen:"You stand for right but feel outnumbered.", dua:"O {X}, grant me Your help and victory."},
- {n:78, ch:45, theme:"Helper & Championer", ar:"الغَالِب", tr:"Al-Ghālib", en:"The Prevailer", note:"His decree always overcomes; He Himself is never overcome.", scen:"It seems like wrongdoers are winning.", dua:"O {X}, Your decree prevails — let good prevail for me."},
- {n:79, ch:46, theme:"He Who Opens All Things", ar:"الفَتَّاح", tr:"Al-Fattāḥ", en:"The Opener", note:"He opens what is closed — hearts, doors, provision, and judgement.", scen:"Every door you knock on stays shut.", dua:"O {X}, open for me the doors of Your mercy."},
- {n:80, ch:47, theme:"The Guardian Ally", ar:"الوَلِيّ", tr:"Al-Waliyy", en:"The Protecting Friend", note:"The ally and protector of the believers, guiding and supporting them.", scen:"You need an ally who never abandons you.", dua:"O {X}, be my protector in every affair."},
- {n:81, ch:47, theme:"The Guardian Ally", ar:"المَوْلَى", tr:"Al-Mawlā", en:"The Patron, Master", note:"The best protector and the best helper one could turn to.", scen:"You face a trial with no worldly backer.", dua:"O {X}, best protector and best helper — help me."},
- {n:82, ch:48, theme:"The Pardoner", ar:"العَفُوّ", tr:"Al-ʿAfuww", en:"The Pardoner", note:"He erases sins entirely, leaving no trace, as if they never were.", scen:"On Laylat al-Qadr you seek total erasure of sins.", dua:"O {X}, You love to pardon, so pardon me."},
- {n:83, ch:49, theme:"The Trustee", ar:"الوَكِيل", tr:"Al-Wakīl", en:"The Trustee, Disposer", note:"He manages the affairs of those who entrust themselves wholly to Him.", scen:"You've done your part; the outcome is out of your hands.", dua:"O {X}, enough for us is Allah — the best of trustees."},
- {n:84, ch:50, theme:"Bringing Forward & Delaying", ar:"المُقَدِّم", tr:"Al-Muqaddim", en:"He Who Brings Forward", note:"He advances forward whatever and whomever He wills.", scen:"Something arrives earlier than you ever planned.", dua:"O {X}, bring forward for me what is good."},
- {n:85, ch:50, theme:"Bringing Forward & Delaying", ar:"المُؤَخِّر", tr:"Al-Mu'akhkhir", en:"He Who Delays", note:"He delays by wisdom; His timing is never an error.", scen:"What you asked for keeps being delayed.", dua:"O {X}, Your delay is wisdom — make it good for me."},
- {n:86, ch:51, theme:"Preserver & Protector", ar:"الحَفِيظ", tr:"Al-Ḥafīẓ", en:"The Preserver", note:"He preserves all that exists and guards His servants and their deeds.", scen:"You must leave loved ones you cannot protect.", dua:"O {X}, guard my family when I cannot."},
- {n:87, ch:51, theme:"Preserver & Protector", ar:"المَانِع", tr:"Al-Māniʿ", en:"The Preventer of Harm", note:"He withholds and prevents harm, shielding His servants.", scen:"A harm you feared never reached you.", dua:"O {X}, keep from me every harm You know."},
- {n:88, ch:51, theme:"Preserver & Protector", ar:"القَوِيّ", tr:"Al-Qawiyy", en:"The All-Strong", note:"Possessor of complete strength; no weakness touches Him.", scen:"Your strength has completely run out.", dua:"O {X}, strengthen my weakness by Your strength."},
- {n:89, ch:51, theme:"Preserver & Protector", ar:"المَتِين", tr:"Al-Matīn", en:"The Firm", note:"His strength is firm and unshakeable, never wavering.", scen:"You need support that will not crack under pressure.", dua:"O {X}, make my faith firm and unshakeable."},
- {n:90, ch:52, theme:"First, Last, Manifest, Hidden", ar:"الأَوَّل", tr:"Al-Awwal", en:"The First", note:"The First, before all things, with no beginning.", scen:"You trace every chain of causes back to its start.", dua:"O {X}, nothing is before You."},
- {n:91, ch:52, theme:"First, Last, Manifest, Hidden", ar:"الآخِر", tr:"Al-Ākhir", en:"The Last", note:"The Last, remaining after all things end, with no end.", scen:"Everything you own will one day be gone.", dua:"O {X}, nothing is after You — make my end good."},
- {n:92, ch:52, theme:"First, Last, Manifest, Hidden", ar:"الظَّاهِر", tr:"Al-Ẓāhir", en:"The Manifest", note:"Manifest through the signs of His creation; nothing is above Him.", scen:"You see His signs manifest across creation.", dua:"O {X}, nothing is above You — raise me by You."},
- {n:93, ch:52, theme:"First, Last, Manifest, Hidden", ar:"البَاطِن", tr:"Al-Bāṭin", en:"The Hidden", note:"Hidden in His essence; nothing is nearer than Him.", scen:"He is closer to you than what's hidden inside you.", dua:"O {X}, nothing is nearer than You — mend my secret self."},
- {n:94, ch:53, theme:"The Inheritor", ar:"الوَارِث", tr:"Al-Wārith", en:"The Inheritor", note:"He remains when all owners are gone; all returns to Him.", scen:"You cling to possessions that no one keeps forever.", dua:"O {X}, all returns to You — let me meet You with good."},
- {n:95, ch:54, theme:"The Evident", ar:"المُبِين", tr:"Al-Mubīn", en:"The Evident, The Clear", note:"He makes the truth plain and clear beyond doubt.", scen:"You need the truth made plain beyond doubt.", dua:"O {X}, make truth clear to me and make me firm on it."},
- {n:96, ch:55, theme:"The Healer", ar:"الشَّافِي", tr:"Al-Shāfī", en:"The Healer", note:"All cure comes from Him alone — of body and of heart.", scen:"Illness strikes you or someone you love.", dua:"O {X}, heal — there is no cure but Yours."},
- {n:97, ch:56, theme:"The Doer of Good", ar:"البَرّ", tr:"Al-Barr", en:"The Source of Goodness", note:"Endlessly kind and good, generous to His servants beyond their deserving.", scen:"Goodness reaches you daily that you never earned.", dua:"O {X}, be good to me as You have always been."},
- {n:98, ch:56, theme:"The Doer of Good", ar:"الطَّيِّب", tr:"Al-Ṭayyib", en:"The Good, The Pure", note:"Pure and good, who accepts only what is good and pure.", scen:"You purify your earnings and deeds for acceptance.", dua:"O {X}, purify me and my provision."},
- {n:99, ch:56, theme:"The Doer of Good", ar:"المُحْسِن", tr:"Al-Muḥsin", en:"The Beneficent", note:"He does good and perfects all that He does.", scen:"You strive to do everything with excellence.", dua:"O {X}, grant me iḥsān in worship and in dealings."},
- {n:100, ch:57, theme:"The Greatest Name", ar:"اللَّه", tr:"Allāh", en:"The One True God", note:"The greatest name, gathering every perfect attribute — the proper name of God.", scen:"One name gathers every perfection you've learned.", dua:"O {X}, by Your most beautiful names I ask You for all good."}
+ {n:1, ch:1, theme:"Mercy", ar:"الرَّحْمَٰن", tr:"Al-Raḥmān", en:"The Most Compassionate", note:"His vast mercy embraces all of creation in this life, without exception.", scen:"You see mercy covering all creation, even those who turn away.", dua:"O {X}, envelop me in Your vast mercy."},
+ {n:2, ch:1, theme:"Mercy", ar:"الرَّحِيم", tr:"Al-Raḥīm", en:"The Most Merciful", note:"A special, perfected mercy reserved for the believers, especially in the next life.", scen:"You seek the special mercy Allah keeps for the believers.", dua:"O {X}, have mercy on me on the Day I meet You."},
+ {n:3, ch:2, theme:"Sovereignty and Purity", ar:"المَلِك", tr:"Al-Malik", en:"The King, Sovereign", note:"The King whose dominion over all things is real and absolute.", scen:"Worldly powers seem to control everything around you.", dua:"O {X}, all dominion is Yours — decree good for me."},
+ {n:4, ch:2, theme:"Sovereignty and Purity", ar:"القُدُّوس", tr:"Al-Quddūs", en:"The Most Holy", note:"Utterly pure and holy, free of every flaw the mind could imagine.", scen:"You want to clear your idea of God from every flaw.", dua:"O {X}, purify my heart as You are pure."},
+ {n:5, ch:2, theme:"Sovereignty and Purity", ar:"السَّلَام", tr:"Al-Salām", en:"The Source of Peace", note:"The source of peace and safety, free of all deficiency.", scen:"Anxiety fills you and you crave inner safety.", dua:"O {X}, grant me peace within and without."},
+ {n:6, ch:2, theme:"Sovereignty and Purity", ar:"المُؤْمِن", tr:"Al-Mu'min", en:"The Granter of Security", note:"He grants security to the heart and confirms His messengers with proof.", scen:"Fear grips you and you need real security.", dua:"O {X}, make me safe from what I fear."},
+ {n:7, ch:2, theme:"Sovereignty and Purity", ar:"المُهَيْمِن", tr:"Al-Muhaymin", en:"The Watchful, In Control", note:"In complete control, watching over and preserving all that exists.", scen:"Events feel chaotic, as if no one is in charge.", dua:"O {X}, You oversee all things — watch over me."},
+ {n:8, ch:3, theme:"Might and Majesty", ar:"العَزِيز", tr:"Al-ʿAzīz", en:"The Mighty", note:"Mighty and invincible — a strength rooted in honour and dignity.", scen:"You feel humiliated and drained of dignity.", dua:"O {X}, honour me with strength through You."},
+ {n:9, ch:3, theme:"Might and Majesty", ar:"الجَبَّار", tr:"Al-Jabbār", en:"The Compeller, Restorer", note:"He mends what is broken and His will prevails over all.", scen:"Your heart is broken and needs mending.", dua:"O {X}, mend what is broken in me."},
+ {n:10, ch:3, theme:"Might and Majesty", ar:"المُتَكَبِّر", tr:"Al-Mutakabbir", en:"The Supremely Great", note:"Possessor of true greatness; pride and majesty belong to Him alone.", scen:"You catch pride creeping into your heart.", dua:"O {X}, greatness is Yours alone — keep me humble."},
+ {n:11, ch:4, theme:"Creating and Fashioning", ar:"الخَالِق", tr:"Al-Khāliq", en:"The Creator", note:"He brings all things into being from nothing, by perfect design.", scen:"You marvel at how everything was measured and made.", dua:"O {X}, You created me — so guide me."},
+ {n:12, ch:4, theme:"Creating and Fashioning", ar:"البَارِئ", tr:"Al-Bāri'", en:"The Maker, Originator", note:"He makes creation distinct and flawless, free of imperfection.", scen:"You reflect that you were made distinct, free of defect.", dua:"O {X}, perfect my form and my soul."},
+ {n:13, ch:4, theme:"Creating and Fashioning", ar:"المُصَوِّر", tr:"Al-Muṣawwir", en:"The Fashioner of Forms", note:"He shapes every creature in the form He wills.", scen:"You question how you were shaped and formed.", dua:"O {X}, You fashioned my form — beautify my character."},
+ {n:14, ch:5, theme:"Forgiveness and Provision", ar:"الغَفَّار", tr:"Al-Ghaffār", en:"The Ever-Forgiving", note:"He forgives repeatedly, veiling sins however often they return.", scen:"You keep repeating a fault and feel beyond forgiveness.", dua:"O {X}, forgive me again, as You always forgive."},
+ {n:15, ch:5, theme:"Forgiveness and Provision", ar:"القَهَّار", tr:"Al-Qahhār", en:"The All-Subduing", note:"His power overwhelms everything utterly; nothing escapes it.", scen:"You remember that every force ultimately submits to Him.", dua:"O {X}, subdue my nafs to Your obedience."},
+ {n:16, ch:5, theme:"Forgiveness and Provision", ar:"الوَهَّاب", tr:"Al-Wahhāb", en:"The Bestower of Gifts", note:"He gives freely and continually, expecting nothing in return.", scen:"A blessing reaches you that you never earned or asked for.", dua:"O {X}, grant me mercy from Yourself."},
+ {n:17, ch:5, theme:"Forgiveness and Provision", ar:"الرَّزَّاق", tr:"Al-Razzāq", en:"The Provider", note:"He provides for every creature, again and again — sustenance of body and soul.", scen:"You worry about money, work, or what tomorrow will bring.", dua:"O {X}, provide for me from where I do not expect."},
+ {n:18, ch:6, theme:"Opening and Knowledge", ar:"الفَتَّاح", tr:"Al-Fattāḥ", en:"The Opener", note:"He opens what is closed — hearts, doors, provision, and judgement.", scen:"Every door you knock on stays shut.", dua:"O {X}, open for me the doors of Your mercy."},
+ {n:19, ch:6, theme:"Opening and Knowledge", ar:"العَلِيم", tr:"Al-ʿAlīm", en:"The All-Knowing", note:"His knowledge encompasses all things — the seen and the hidden.", scen:"No one knows your situation fully — but He does.", dua:"O {X}, You know my state without my telling."},
+ {n:20, ch:7, theme:"Raising and Lowering", ar:"القَابِض", tr:"Al-Qābiḍ", en:"The Withholder", note:"He withholds provision and life by perfect wisdom, never by neglect.", scen:"Provision tightens and doors seem to close.", dua:"O {X}, if You withhold, it is wisdom — content my heart."},
+ {n:21, ch:7, theme:"Raising and Lowering", ar:"البَاسِط", tr:"Al-Bāsiṭ", en:"The Expander", note:"He expands provision, mercy, and ease to whom He wills.", scen:"Ease expands after a long constriction.", dua:"O {X}, expand for me my provision and my chest."},
+ {n:22, ch:7, theme:"Raising and Lowering", ar:"الخَافِض", tr:"Al-Khāfiḍ", en:"The Abaser", note:"He lowers the arrogant and the tyrant from the rank they claimed for themselves.", scen:"Someone who wronged others is brought low before your eyes.", dua:"O {X}, lower every tyranny that harms Your servants."},
+ {n:23, ch:7, theme:"Raising and Lowering", ar:"الرَّافِع", tr:"Al-Rāfiʿ", en:"The Exalter", note:"He raises in rank whom He wills — by faith, knowledge, and sincerity.", scen:"You are overlooked despite your effort and sincerity.", dua:"O {X}, raise me by what pleases You, not by what people see."},
+ {n:24, ch:7, theme:"Raising and Lowering", ar:"المُعِزّ", tr:"Al-Muʿizz", en:"The Giver of Honour", note:"All honour is His to give; He dignifies whom He wills.", scen:"You want honour and keep seeking it from people.", dua:"O {X}, honour me with obedience to You."},
+ {n:25, ch:7, theme:"Raising and Lowering", ar:"المُذِلّ", tr:"Al-Mudhill", en:"The Giver of Dishonour", note:"He humbles whom He wills; no power stands once He withdraws its support.", scen:"You are tempted to seek status through something displeasing to Him.", dua:"O {X}, never let me be humbled by disobeying You."},
+ {n:26, ch:8, theme:"Hearing, Seeing and Judging", ar:"السَّمِيع", tr:"Al-Samīʿ", en:"The All-Hearing", note:"He hears every voice and silent prayer, all at once, distinctly.", scen:"You whisper a need no human can hear.", dua:"O {X}, You hear my whisper — answer it."},
+ {n:27, ch:8, theme:"Hearing, Seeing and Judging", ar:"البَصِير", tr:"Al-Baṣīr", en:"The All-Seeing", note:"He sees all things, however small, hidden, or far away.", scen:"You do good in secret that nobody sees.", dua:"O {X}, You see my deeds — accept them."},
+ {n:28, ch:8, theme:"Hearing, Seeing and Judging", ar:"الحَكَم", tr:"Al-Ḥakam", en:"The Judge", note:"The Judge whose ruling is final and perfectly just.", scen:"A dispute cannot be settled fairly by anyone around you.", dua:"O {X}, judge between us with truth."},
+ {n:29, ch:8, theme:"Hearing, Seeing and Judging", ar:"العَدْل", tr:"Al-ʿAdl", en:"The Utterly Just", note:"Pure justice — He never wrongs anyone by even an atom's weight.", scen:"You've been wronged and no one seems to notice.", dua:"O {X}, I entrust my grievance to Your justice."},
+ {n:30, ch:9, theme:"Subtlety and Forbearance", ar:"اللَّطِيف", tr:"Al-Laṭīf", en:"The Subtle, The Gentle", note:"Gentle and subtle, reaching His servants with kindness in unseen ways.", scen:"Help arrives subtly, from a door you never saw.", dua:"O {X}, be subtle and kind in what You decree for me."},
+ {n:31, ch:9, theme:"Subtlety and Forbearance", ar:"الخَبِير", tr:"Al-Khabīr", en:"The All-Aware", note:"He knows the inner reality behind all that happens.", scen:"You wonder about the hidden reality behind events.", dua:"O {X}, You know the inside of my affair — choose for me."},
+ {n:32, ch:9, theme:"Subtlety and Forbearance", ar:"الحَلِيم", tr:"Al-Ḥalīm", en:"The Forbearing", note:"He does not rush to punish, patient with His servants' faults.", scen:"You slipped, yet no punishment rushed upon you.", dua:"O {X}, be forbearing with my shortcomings."},
+ {n:33, ch:9, theme:"Subtlety and Forbearance", ar:"العَظِيم", tr:"Al-ʿAẓīm", en:"The Magnificent", note:"Magnificent beyond grasp; glorified in rukūʿ.", scen:"In rukūʿ you recall His sheer magnitude.", dua:"O {X}, nothing is too great for You — relieve my burden."},
+ {n:34, ch:10, theme:"Forgiving and Exalted", ar:"الغَفُور", tr:"Al-Ghafūr", en:"The All-Forgiving", note:"He forgives deeply, covering sin and erasing its trace.", scen:"You need a sin erased completely, trace and all.", dua:"O {X}, cover my sins and erase their trace."},
+ {n:35, ch:10, theme:"Forgiving and Exalted", ar:"الشَّكُور", tr:"Al-Shakūr", en:"The Most Appreciative", note:"He rewards small deeds with vast generosity and appreciates His servants.", scen:"Your small good deed feels too little to matter.", dua:"O {X}, accept my little and multiply it."},
+ {n:36, ch:10, theme:"Forgiving and Exalted", ar:"العَلِيّ", tr:"Al-ʿAliyy", en:"The High", note:"The High, exalted above His creation in every way.", scen:"You raise your gaze above all worldly ranks.", dua:"O {X}, elevate me in Your sight."},
+ {n:37, ch:10, theme:"Forgiving and Exalted", ar:"الكَبِير", tr:"Al-Kabīr", en:"The Most Great", note:"Greater than all things; everything beside Him is small.", scen:"A problem looks bigger than everything else in your life.", dua:"O {X}, You are greater than all that I fear."},
+ {n:38, ch:11, theme:"Preserving and Sustaining", ar:"الحَفِيظ", tr:"Al-Ḥafīẓ", en:"The Preserver", note:"He preserves all that exists and guards His servants and their deeds.", scen:"You must leave loved ones you cannot protect.", dua:"O {X}, guard my family when I cannot."},
+ {n:39, ch:11, theme:"Preserving and Sustaining", ar:"المُقِيت", tr:"Al-Muqīt", en:"The Sustainer, Nourisher", note:"He apportions nourishment to every creature and watches over what He gives.", scen:"You wonder whether your daily needs will keep being met.", dua:"O {X}, sustain me with what keeps my body and faith alive."},
+ {n:40, ch:11, theme:"Preserving and Sustaining", ar:"الحَسِيب", tr:"Al-Ḥasīb", en:"The Reckoner, Sufficient", note:"He accounts for every deed and is enough for those who rely on Him.", scen:"People miscount your worth or your deeds.", dua:"O {X}, You are sufficient for me — ḥasbiya Allāh."},
+ {n:41, ch:11, theme:"Preserving and Sustaining", ar:"الجَلِيل", tr:"Al-Jalīl", en:"The Majestic", note:"Possessor of majesty and sublime attributes that overwhelm the heart with awe.", scen:"You feel casual about Allah and want awe restored.", dua:"O {X}, fill my heart with awe of Your majesty."},
+ {n:42, ch:11, theme:"Preserving and Sustaining", ar:"الكَرِيم", tr:"Al-Karīm", en:"The Most Generous", note:"He gives without being asked and forgives when fully able to punish.", scen:"You ask while knowing you deserve little.", dua:"O {X}, give me beyond what I deserve."},
+ {n:43, ch:12, theme:"Watching and Responding", ar:"الرَّقِيب", tr:"Al-Raqīb", en:"The All-Observant", note:"He watches over all things constantly; nothing escapes His attention.", scen:"You're alone and tempted, with no one watching.", dua:"O {X}, make me mindful that You watch me."},
+ {n:44, ch:12, theme:"Watching and Responding", ar:"المُجِيب", tr:"Al-Mujīb", en:"The Responsive", note:"He answers the one who calls and responds to the one in need.", scen:"You've prayed long and await an answer.", dua:"O {X}, answer my call as You promised."},
+ {n:45, ch:12, theme:"Watching and Responding", ar:"الوَاسِع", tr:"Al-Wāsiʿ", en:"The Vast, All-Encompassing", note:"Vast in mercy, knowledge, and giving — He never runs short.", scen:"Your need feels too big to even ask for.", dua:"O {X}, Your vastness encompasses my need — grant it."},
+ {n:46, ch:12, theme:"Watching and Responding", ar:"الحَكِيم", tr:"Al-Ḥakīm", en:"The All-Wise", note:"He places everything perfectly; there is wisdom in all He decrees.", scen:"A decree makes no sense to you right now.", dua:"O {X}, grant me trust in Your wisdom."},
+ {n:47, ch:13, theme:"Love, Glory and Witness", ar:"الوَدُود", tr:"Al-Wadūd", en:"The Most Loving", note:"He loves His righteous servants and is the source of all love.", scen:"You doubt you could ever be loved after your faults.", dua:"O {X}, place Your love in my heart."},
+ {n:48, ch:13, theme:"Love, Glory and Witness", ar:"المَجِيد", tr:"Al-Majīd", en:"The Most Glorious", note:"Glorious and noble, abundant in honour and generosity.", scen:"You reflect on glory joined with generosity.", dua:"O {X}, honour me by Your glory."},
+ {n:49, ch:13, theme:"Love, Glory and Witness", ar:"البَاعِث", tr:"Al-Bāʿith", en:"The Resurrector", note:"He raises the dead to life and awakens hearts that had gone dormant.", scen:"You feel spiritually dead and in need of revival.", dua:"O {X}, revive my heart and raise me among the righteous."},
+ {n:50, ch:13, theme:"Love, Glory and Witness", ar:"الشَّهِيد", tr:"Al-Shahīd", en:"The Witness", note:"Present to all things, witnessing every act, open or secret.", scen:"You need a witness to what happened to you.", dua:"O {X}, You witness all — suffice me as witness."},
+ {n:51, ch:14, theme:"Truth, Trust and Strength", ar:"الحَقّ", tr:"Al-Ḥaqq", en:"The Truth", note:"The absolute Truth; His existence and word never fail.", scen:"Falsehood seems louder than truth everywhere.", dua:"O {X}, show me truth and make me follow it."},
+ {n:52, ch:14, theme:"Truth, Trust and Strength", ar:"الوَكِيل", tr:"Al-Wakīl", en:"The Trustee, Disposer", note:"He manages the affairs of those who entrust themselves wholly to Him.", scen:"You've done your part; the outcome is out of your hands.", dua:"O {X}, enough for us is Allah — the best of trustees."},
+ {n:53, ch:14, theme:"Truth, Trust and Strength", ar:"القَوِيّ", tr:"Al-Qawiyy", en:"The All-Strong", note:"Possessor of complete strength; no weakness touches Him.", scen:"Your strength has completely run out.", dua:"O {X}, strengthen my weakness by Your strength."},
+ {n:54, ch:14, theme:"Truth, Trust and Strength", ar:"المَتِين", tr:"Al-Matīn", en:"The Firm", note:"His strength is firm and unshakeable, never wavering.", scen:"You need support that will not crack under pressure.", dua:"O {X}, make my faith firm and unshakeable."},
+ {n:55, ch:14, theme:"Truth, Trust and Strength", ar:"الوَلِيّ", tr:"Al-Waliyy", en:"The Protecting Friend", note:"The ally and protector of the believers, guiding and supporting them.", scen:"You need an ally who never abandons you.", dua:"O {X}, be my protector in every affair."},
+ {n:56, ch:14, theme:"Truth, Trust and Strength", ar:"الحَمِيد", tr:"Al-Ḥamīd", en:"The Praiseworthy", note:"Worthy of all praise in His essence, names, and acts.", scen:"You look for the One deserving of every praise.", dua:"O {X}, make me among the ever-praising."},
+ {n:57, ch:15, theme:"Origin, Return, Life and Death", ar:"المُحْصِي", tr:"Al-Muḥṣī", en:"The Enumerator", note:"He has counted and recorded every single thing, down to the smallest detail.", scen:"You wonder whether a quiet deed of yours was ever counted.", dua:"O {X}, count my good and overlook my faults."},
+ {n:58, ch:15, theme:"Origin, Return, Life and Death", ar:"المُبْدِئ", tr:"Al-Mubdi'", en:"The Initiator of Creation", note:"He begins creation from nothing, needing no pattern before Him.", scen:"You need to begin something over from the very start.", dua:"O {X}, let me begin again and make my beginning good."},
+ {n:59, ch:15, theme:"Origin, Return, Life and Death", ar:"المُعِيد", tr:"Al-Muʿīd", en:"The Restorer", note:"He returns creation after its end, as easily as He began it.", scen:"Something you valued has ended and you long for its return.", dua:"O {X}, restore to me what is good and better than before."},
+ {n:60, ch:15, theme:"Origin, Return, Life and Death", ar:"المُحْيِي", tr:"Al-Muḥyī", en:"The Giver of Life", note:"He gives life to bodies and to hearts, reviving the barren.", scen:"Something in you feels lifeless and dry.", dua:"O {X}, give life to my heart as You give life to the earth."},
+ {n:61, ch:15, theme:"Origin, Return, Life and Death", ar:"المُمِيت", tr:"Al-Mumīt", en:"The Bringer of Death", note:"He decrees death at its appointed time; no soul dies except by His leave.", scen:"Death touches someone near you and shakes you.", dua:"O {X}, let my death come while You are pleased with me."},
+ {n:62, ch:16, theme:"The Living and Sustaining", ar:"الحَيّ", tr:"Al-Ḥayy", en:"The Ever-Living", note:"The Ever-Living, never touched by death, sleep, or decline.", scen:"Everything around you fades, sleeps, or dies.", dua:"O {X}, I depend on the One who never dies."},
+ {n:63, ch:16, theme:"The Living and Sustaining", ar:"القَيُّوم", tr:"Al-Qayyūm", en:"The Self-Sustaining", note:"Self-sustaining and sustaining all; existence itself stands by Him.", scen:"You can barely hold your own life together.", dua:"O Ḥayy, O {X}, by Your mercy I seek relief."},
+ {n:64, ch:16, theme:"The Living and Sustaining", ar:"الوَاجِد", tr:"Al-Wājid", en:"The Finder, The Perceiver", note:"He lacks nothing and finds whatever He wills; nothing is ever beyond His reach.", scen:"You have lost something and cannot find it anywhere.", dua:"O {X}, You lack nothing — grant me what I cannot find."},
+ {n:65, ch:16, theme:"The Living and Sustaining", ar:"المَاجِد", tr:"Al-Mājid", en:"The Noble, The Glorious", note:"Noble in essence and abundant in goodness towards His servants.", scen:"You want your character to reflect nobility, not pettiness.", dua:"O {X}, ennoble my character and my dealings."},
+ {n:66, ch:17, theme:"Oneness", ar:"الوَاحِد", tr:"Al-Wāḥid", en:"The One", note:"One in His essence, with no second and no partner.", scen:"Many things compete for your heart's devotion.", dua:"O {X}, unify my heart upon You alone."},
+ {n:67, ch:17, theme:"Oneness", ar:"الأَحَد", tr:"Al-Aḥad", en:"The Unique, Indivisible", note:"Uniquely One — utterly indivisible, beyond all comparison.", scen:"You reflect that nothing resembles Him at all.", dua:"O {X}, You alone are my Lord, uniquely One."},
+ {n:68, ch:17, theme:"Oneness", ar:"الصَّمَد", tr:"Al-Ṣamad", en:"The Eternal Refuge", note:"The eternal refuge to whom all turn in need, who Himself needs no one.", scen:"Everyone you leaned on has let you down.", dua:"O {X}, I turn to You — the refuge who never fails."},
+ {n:69, ch:18, theme:"Power and Timing", ar:"القَادِر", tr:"Al-Qādir", en:"The Most Powerful", note:"He is able to do whatever He wills, whenever He wills.", scen:"Your situation looks impossible to change.", dua:"O {X}, nothing is beyond You — change my state."},
+ {n:70, ch:18, theme:"Power and Timing", ar:"المُقْتَدِر", tr:"Al-Muqtadir", en:"The Overpowering", note:"Absolute power that prevails; nothing can resist or escape it.", scen:"Overwhelming forces stand against what is right.", dua:"O {X}, overcome for me what I cannot."},
+ {n:71, ch:18, theme:"Power and Timing", ar:"المُقَدِّم", tr:"Al-Muqaddim", en:"He Who Brings Forward", note:"He advances forward whatever and whomever He wills.", scen:"Something arrives earlier than you ever planned.", dua:"O {X}, bring forward for me what is good."},
+ {n:72, ch:18, theme:"Power and Timing", ar:"المُؤَخِّر", tr:"Al-Mu'akhkhir", en:"He Who Delays", note:"He delays by wisdom; His timing is never an error.", scen:"What you asked for keeps being delayed.", dua:"O {X}, Your delay is wisdom — make it good for me."},
+ {n:73, ch:19, theme:"First, Last, Manifest, Hidden", ar:"الأَوَّل", tr:"Al-Awwal", en:"The First", note:"The First, before all things, with no beginning.", scen:"You trace every chain of causes back to its start.", dua:"O {X}, nothing is before You."},
+ {n:74, ch:19, theme:"First, Last, Manifest, Hidden", ar:"الآخِر", tr:"Al-Ākhir", en:"The Last", note:"The Last, remaining after all things end, with no end.", scen:"Everything you own will one day be gone.", dua:"O {X}, nothing is after You — make my end good."},
+ {n:75, ch:19, theme:"First, Last, Manifest, Hidden", ar:"الظَّاهِر", tr:"Al-Ẓāhir", en:"The Manifest", note:"Manifest through the signs of His creation; nothing is above Him.", scen:"You see His signs manifest across creation.", dua:"O {X}, nothing is above You — raise me by You."},
+ {n:76, ch:19, theme:"First, Last, Manifest, Hidden", ar:"البَاطِن", tr:"Al-Bāṭin", en:"The Hidden", note:"Hidden in His essence; nothing is nearer than Him.", scen:"He is closer to you than what's hidden inside you.", dua:"O {X}, nothing is nearer than You — mend my secret self."},
+ {n:77, ch:20, theme:"Governance and Goodness", ar:"الوَالِي", tr:"Al-Wālī", en:"The Governor", note:"He governs and administers all creation, executing His will without opposition.", scen:"Affairs around you seem badly governed and out of hand.", dua:"O {X}, take charge of my affair and set it right."},
+ {n:78, ch:20, theme:"Governance and Goodness", ar:"المُتَعَالِي", tr:"Al-Mutaʿālī", en:"The Self-Exalted", note:"Far exalted above any flaw or limit creation could ascribe to Him.", scen:"You reject every unworthy idea attributed to Him.", dua:"O {X}, exalted are You above all they ascribe."},
+ {n:79, ch:20, theme:"Governance and Goodness", ar:"البَرّ", tr:"Al-Barr", en:"The Source of Goodness", note:"Endlessly kind and good, generous to His servants beyond their deserving.", scen:"Goodness reaches you daily that you never earned.", dua:"O {X}, be good to me as You have always been."},
+ {n:80, ch:20, theme:"Governance and Goodness", ar:"التَّوَّاب", tr:"Al-Tawwāb", en:"Acceptor of Repentance", note:"He turns again and again to the repentant, accepting their return.", scen:"You fell into the same sin yet again and want to return.", dua:"O {X}, accept my return, however often I fall."},
+ {n:81, ch:21, theme:"Justice and Pardon", ar:"المُنْتَقِم", tr:"Al-Muntaqim", en:"The Avenger", note:"He justly requites the unrepentant oppressor — never out of anger, always by justice.", scen:"An oppressor keeps harming people and is never held to account.", dua:"O {X}, take the right of the oppressed from the oppressor."},
+ {n:82, ch:21, theme:"Justice and Pardon", ar:"العَفُوّ", tr:"Al-ʿAfuww", en:"The Pardoner", note:"He erases sins entirely, leaving no trace, as if they never were.", scen:"On Laylat al-Qadr you seek total erasure of sins.", dua:"O {X}, You love to pardon, so pardon me."},
+ {n:83, ch:21, theme:"Justice and Pardon", ar:"الرَّؤُوف", tr:"Al-Ra'ūf", en:"The Most Kind", note:"Tender, gentle compassion that spares His servants hardship.", scen:"You notice how gently a hardship was lifted from you.", dua:"O {X}, be tender with me in my weakness."},
+ {n:84, ch:22, theme:"Dominion and Majesty", ar:"مَالِكُ المُلْك", tr:"Mālik al-Mulk", en:"Master of All Dominion", note:"Owner of all dominion, granting and withdrawing power exactly as He wills.", scen:"Someone gains power and another loses it overnight.", dua:"O {X}, grant me from Your dominion what is good for me."},
+ {n:85, ch:22, theme:"Dominion and Majesty", ar:"ذُو الجَلَالِ وَالإِكْرَام", tr:"Dhū al-Jalāl wa al-Ikrām", en:"Lord of Majesty and Honour", note:"He joins overwhelming majesty with unfailing honour and generosity to His servants.", scen:"You stand in prayer holding both awe of Him and hope in Him.", dua:"O {X}, I ask You by Your majesty and Your generosity."},
+ {n:86, ch:23, theme:"Equity and Gathering", ar:"المُقْسِط", tr:"Al-Muqsiṭ", en:"The Equitable", note:"He establishes fairness and gives every party its full, balanced right.", scen:"You must divide something fairly between people.", dua:"O {X}, help me be just, as You love the just."},
+ {n:87, ch:23, theme:"Equity and Gathering", ar:"الجَامِع", tr:"Al-Jāmiʿ", en:"The Gatherer", note:"He unites what is scattered and will gather all creation on one Day.", scen:"Your family or community is scattered and divided.", dua:"O {X}, unite our hearts upon good."},
+ {n:88, ch:24, theme:"Wealth, Withholding, Harm and Benefit", ar:"الغَنِيّ", tr:"Al-Ghaniyy", en:"The Self-Sufficient", note:"Rich beyond all need; all creation is poor and dependent on Him.", scen:"You stand needy before the One who needs nothing.", dua:"O {X}, enrich me by You from all besides You."},
+ {n:89, ch:24, theme:"Wealth, Withholding, Harm and Benefit", ar:"المُغْنِي", tr:"Al-Mughnī", en:"The Enricher", note:"He enriches whom He wills — with wealth, and better still, with contentment.", scen:"You feel poor, whether in money or in heart.", dua:"O {X}, enrich me with contentment in what You gave."},
+ {n:90, ch:24, theme:"Wealth, Withholding, Harm and Benefit", ar:"المَانِع", tr:"Al-Māniʿ", en:"The Preventer of Harm", note:"He withholds and prevents harm, shielding His servants.", scen:"A harm you feared never reached you.", dua:"O {X}, keep from me every harm You know."},
+ {n:91, ch:24, theme:"Wealth, Withholding, Harm and Benefit", ar:"الضَّار", tr:"Al-Ḍārr", en:"The Distresser", note:"No harm reaches anyone except by His leave and within His wisdom.", scen:"Harm reaches you and you fear its source.", dua:"O {X}, no harm comes but by Your leave — shield me from it."},
+ {n:92, ch:24, theme:"Wealth, Withholding, Harm and Benefit", ar:"النَّافِع", tr:"Al-Nāfiʿ", en:"The Benefiter", note:"All benefit comes from Him alone; no cause helps except by His permission.", scen:"You seek benefit and keep crediting the means, not the Giver.", dua:"O {X}, benefit me by what You taught me."},
+ {n:93, ch:25, theme:"Light and Guidance", ar:"النُّور", tr:"Al-Nūr", en:"The Light", note:"The Light of the heavens and earth, guiding hearts out of darkness.", scen:"Confusion darkens your heart and your path.", dua:"O {X}, place light in my heart and my path."},
+ {n:94, ch:25, theme:"Light and Guidance", ar:"الهَادِي", tr:"Al-Hādī", en:"The Guide", note:"He guides hearts to the truth and shows the way to every good.", scen:"You feel lost about which path to take in life.", dua:"O {X}, guide my heart to what pleases You."},
+ {n:95, ch:26, theme:"Origination and Permanence", ar:"البَدِيع", tr:"Al-Badīʿ", en:"The Incomparable Originator", note:"He originates without precedent — nothing like His creation existed before it.", scen:"You face a problem no one has faced in quite this way.", dua:"O {X}, originate for me an opening no one foresaw."},
+ {n:96, ch:26, theme:"Origination and Permanence", ar:"البَاقِي", tr:"Al-Bāqī", en:"The Everlasting", note:"He remains when everything else perishes; only He truly endures.", scen:"You invest in things that will not last.", dua:"O {X}, make my deeds among what endures with You."},
+ {n:97, ch:26, theme:"Origination and Permanence", ar:"الوَارِث", tr:"Al-Wārith", en:"The Inheritor", note:"He remains when all owners are gone; all returns to Him.", scen:"You cling to possessions that no one keeps forever.", dua:"O {X}, all returns to You — let me meet You with good."},
+ {n:98, ch:27, theme:"Right Guidance and Patience", ar:"الرَّشِيد", tr:"Al-Rashīd", en:"The Guide to What Is Right", note:"He directs every affair to its right and sound outcome, never erring.", scen:"You need your affairs steered to a sound outcome.", dua:"O {X}, direct my affairs to what is right."},
+ {n:99, ch:27, theme:"Right Guidance and Patience", ar:"الصَّبُور", tr:"Al-Ṣabūr", en:"The Most Patient", note:"Patient beyond measure, never hasty in His response or decree.", scen:"You want to respond to provocation without haste.", dua:"O {X}, grant me patience that does not run out."}
 ];
 
+/* Confusable siblings — distractors must be genuinely discriminating.
+   Keyed by n in the Tirmidhī order above. */
 const CONFUSE={
- 1:[2],2:[1],4:[5,6],5:[4,6],6:[5,4],7:[8,9],8:[7,9],9:[7,8],12:[13],13:[12],
- 21:[22,47],22:[21,47],23:[24,25],24:[23,25],25:[23,24],26:[27],27:[26],28:[29],29:[28],
- 31:[32],32:[31],33:[34],34:[33],36:[37,38],37:[38,36],38:[37,36],39:[41,42],40:[39,41],41:[39,42],42:[39,41],
- 44:[45,46],45:[44,46],46:[44,45],47:[21,33],50:[51],51:[50],52:[53],53:[52],54:[55],55:[54],
- 57:[58],58:[57],59:[60],60:[59],62:[63],63:[62],64:[65],65:[64],72:[73,74],73:[72,74],74:[72,73],
- 75:[76],76:[75],77:[78],78:[77],80:[81],81:[80],84:[85],85:[84],86:[87,88,89],87:[86,88],88:[89,86],89:[88,86],
- 90:[91,92,93],91:[90,92],92:[93,90],93:[92,91],97:[98,99],98:[97,99],99:[97,98],10:[11],11:[10]
+ 1:[2,83],2:[1,83],3:[84,4],4:[5,6],5:[4,6],6:[7,5],7:[6,43],
+ 8:[9,10],9:[15,10],10:[37,9],11:[12,13],12:[11,13],13:[11,12],
+ 14:[34,82],15:[9,70],16:[42,17],17:[16,39],18:[16,44],19:[46,31],
+ 20:[21,22],21:[20,23],22:[23,25],23:[22,24],24:[25,23],25:[24,22],
+ 26:[27,43],27:[26,50],28:[46,29],29:[86,28],30:[31,83],31:[19,30],
+ 32:[99,83],33:[37,10],34:[14,82],35:[56,79],36:[78,37],37:[33,10],
+ 38:[39,40],39:[38,17],40:[38,57],41:[85,33],42:[16,79],43:[50,27],
+ 44:[26,18],45:[88,19],46:[28,19],47:[56,35],48:[65,64],49:[57,60],
+ 50:[43,27],51:[52,75],52:[51,40],53:[54,70],54:[53,38],55:[77,52],
+ 56:[35,47],57:[40,49],58:[59,95],59:[58,97],60:[61,49],61:[60,74],
+ 62:[63,60],63:[62,54],64:[65,48],65:[64,48],66:[67,68],67:[66,68],
+ 68:[66,67],69:[70,53],70:[69,15],71:[72,23],72:[71,74],
+ 73:[74,75],74:[73,76],75:[76,73],76:[75,74],77:[55,3],78:[36,33],
+ 79:[42,80],80:[82,14],81:[22,29],82:[34,14],83:[2,30],
+ 84:[3,85],85:[41,84],86:[29,28],87:[49,66],
+ 88:[89,45],89:[88,16],90:[91,92],91:[92,90],92:[91,90],
+ 93:[94,75],94:[98,93],95:[58,11],96:[97,74],97:[96,74],
+ 98:[94,46],99:[32,54]
 };
+
+/* Legacy list (Jinan Yousef's ordering) — kept only to re-key saved progress.
+   Index 0 = old n 1. See migrateToTirmidhi(). */
+const LEGACY_ORDER=["Al-Hādī","Al-Rashīd","Al-Rabb","Al-Raḥmān","Al-Raḥīm","Al-Ra'ūf","Al-Malik","Al-Malīk","Mālik al-Mulk","Al-Razzāq","Al-Wahhāb","Al-ʿAdl","Al-Muqsiṭ","Al-Shakūr","Al-Quddūs","Al-Salām","Al-Mu'min","Al-Muhaymin","Al-ʿAzīz","Al-Jabbār","Al-Kabīr","Al-Mutakabbir","Al-Khāliq","Al-Bāri'","Al-Muṣawwir","Al-Laṭīf","Al-Rafīq","Al-Wāḥid","Al-Aḥad","Al-Ṣamad","Al-Qāhir","Al-Qahhār","Al-Qarīb","Al-Mujīb","Al-Tawwāb","Ghāfir al-Dhanb","Al-Ghafūr","Al-Ghaffār","Al-ʿAlīm","Al-Ḥakīm","Al-Khabīr","ʿĀlim al-Ghayb wa al-Shahādah","Al-Ḥakam","Al-ʿAliyy","Al-Aʿlā","Al-Mutaʿālī","Al-ʿAẓīm","Al-Ḥayiyy","Al-Sittīr","Al-Ḥayy","Al-Qayyūm","Al-Ḥamīd","Al-Majīd","Al-Karīm","Al-Akram","Al-Nūr","Al-Ḥalīm","Al-Ṣabūr","Al-Qābiḍ","Al-Bāsiṭ","Al-Jāmiʿ","Al-Samīʿ","Al-Baṣīr","Al-Raqīb","Al-Shahīd","Al-Ḥaqq","Al-Jamīl","Al-Wadūd","Al-Ghaniyy","Al-Wāsiʿ","Al-Ḥasīb","Al-Qādir","Al-Qadīr","Al-Muqtadir","Al-Jawād","Al-Mannān","Al-Naṣīr","Al-Ghālib","Al-Fattāḥ","Al-Waliyy","Al-Mawlā","Al-ʿAfuww","Al-Wakīl","Al-Muqaddim","Al-Mu'akhkhir","Al-Ḥafīẓ","Al-Māniʿ","Al-Qawiyy","Al-Matīn","Al-Awwal","Al-Ākhir","Al-Ẓāhir","Al-Bāṭin","Al-Wārith","Al-Mubīn","Al-Shāfī","Al-Barr","Al-Ṭayyib","Al-Muḥsin","Allāh"];
 
 const INTERVALS=[0,1,3,7,16,35,90];
 const MAX_BOX=6, SESSION_CAP=20, DAY=86400000;
@@ -292,14 +313,28 @@ const Store={
     _mem[k]=v;
   }
 };
-let S={cards:{},newPerDay:3,streak:0,lastDone:null,newToday:0,newDate:null,totalReviews:0,totalCorrect:0,setupDone:false};
+let S={cards:{},newPerDay:3,streak:0,lastDone:null,newToday:0,newDate:null,totalReviews:0,totalCorrect:0,setupDone:false,list:null};
 const KEY="asma_book_v2";
+const LIST_ID="tirmidhi99";
 let saveTimer=null;
 function save(){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>Store.set(KEY,JSON.stringify(S)),120); }
+/* Progress saved under this key was keyed by the book's ordering. Re-key by
+   transliteration so a name already learned keeps its box and due date; names
+   absent from the Tirmidhī list are dropped. Runs once, in place. */
+function migrateToTirmidhi(){
+  const byTr=new Map(NAMES.map(x=>[x.tr,x.n]));
+  const next={};
+  for(const [oldN,card] of Object.entries(S.cards)){
+    const newN=byTr.get(LEGACY_ORDER[+oldN-1]);
+    if(newN!==undefined) next[newN]=card;
+  }
+  S.cards=next; S.list=LIST_ID; save();
+}
 async function load(){
   const raw=await Store.get(KEY);
   if(raw){ try{ S=Object.assign(S,JSON.parse(raw)); }catch(e){} }
   if(!S.cards) S.cards={};
+  if(S.list!==LIST_ID) migrateToTirmidhi();
   if(S.newDate!==todayStr()){ S.newDate=todayStr(); S.newToday=0; }
 }
 
@@ -372,7 +407,7 @@ const duaFull=nm=> nm.dua.replace("{X}",shortName(nm));
 
 const main=document.getElementById('main');
 function setHeader(){ document.getElementById('streakNum').textContent=S.streak; const c=counts(); document.getElementById('masteredN').textContent=c.seen; document.getElementById('progBar').style.width=(c.seen/NAMES.length*100)+'%'; }
-function chLabel(nm){ return `Chapter ${nm.ch} · ${nm.theme}`; }
+function chLabel(nm){ return nm.theme; }
 function star(cls){ return `<svg class="star ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="#cba84f" stroke-width="1.1"><path d="M12 2l2.4 5.1L20 8l-3.8 3.9L17 18l-5-2.6L7 18l.8-6.1L4 8l5.6-.9z"/></svg>`; }
 const STAGE_LABEL={know:{cls:"know",txt:"Stage 1 · Know"},und:{cls:"und",txt:"Stage 2 · Understand"},inv:{cls:"inv",txt:"Stage 3 · Invoke"}};
 
@@ -381,8 +416,8 @@ function renderSetup(){
   main.innerHTML=`
     <div class="scroll fade">
       <div class="setup-intro">
-        <h2>Where are you in the book?</h2>
-        <p>This deck follows the order of Jinan Yousef's <i>Reflecting on the Names of Allah</i>. Tap the last name you've already studied — those enter review, and new names continue from there.</p>
+        <h2>Where are you up to?</h2>
+        <p>This deck follows the well-known list of ninety-nine names narrated in Jāmiʿ al-Tirmidhī. Tap the last name you've already studied — those enter review, and new names continue from there.</p>
       </div>
       <div id="setlist"></div>
       <div style="height:14px"></div>
@@ -507,8 +542,8 @@ function renderDone(){
 
 function renderBrowse(){
   document.getElementById('topbar').classList.remove('hidden'); setHeader();
-  main.innerHTML=`<div class="view-title">Reflecting on the Names of Allah</div>
-    <div class="view-sub">Jinan Yousef · ${NAMES.length} names in the book's order</div>
+  main.innerHTML=`<div class="view-title">Al-Asmā' ul-Ḥusnā</div>
+    <div class="view-sub">${NAMES.length} names · the order narrated in Jāmiʿ al-Tirmidhī</div>
     <div class="scroll" id="scroll"></div>`;
   const sc=main.querySelector('#scroll'); let lastCh=0;
   for(const nm of NAMES){
@@ -528,7 +563,7 @@ function showDetail(nm){
       <div class="reflect"><span class="lbl">Reflection</span>${nm.note}</div>
       <div class="dua-line"><span class="lbl">When to turn to it</span>${nm.scen}</div>
       <div class="dua-line"><span class="lbl">Invoke it</span>"${duaFull(nm)}"</div></div></div>
-    <div class="actions"><button class="btn btn-ghost" id="back">Back to the book</button></div>`;
+    <div class="actions"><button class="btn btn-ghost" id="back">Back to the list</button></div>`;
   document.getElementById('back').onclick=renderBrowse;
 }
 
@@ -563,14 +598,14 @@ function renderStats(){
     <div class="settings">
       <h3>Settings</h3>
       <div class="set-row"><span class="lab">New names per day</span><div class="seg" id="seg"><button data-v="1">1</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
-      <div class="set-row"><span class="lab">Set my place in the book</span><button class="link-btn" id="place">Change</button></div>
+      <div class="set-row"><span class="lab">Set my place in the list</span><button class="link-btn" id="place">Change</button></div>
       <div class="set-row"><span class="lab">Reset all progress</span><button class="link-btn danger" id="reset">Reset</button></div>
       <p style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:14px">Cards return on a spaced schedule (1 → 3 → 7 → 16 → 35 → 90 days). Correct answers advance a name up the stages; a miss steps it back and brings it back tomorrow. Early reviews test recognition, then real-life scenarios, then completing du'ās.</p>
     </div></div>`;
   const seg=main.querySelector('#seg');
   [...seg.children].forEach(b=>{ if(+b.dataset.v===S.newPerDay) b.classList.add('on'); b.onclick=()=>{ S.newPerDay=+b.dataset.v; save(); renderStats(); }; });
   main.querySelector('#place').onclick=()=>renderSetup();
-  main.querySelector('#reset').onclick=()=>{ if(confirm('Reset all progress, streak, and scheduling? This cannot be undone.')){ S={cards:{},newPerDay:S.newPerDay,streak:0,lastDone:null,newToday:0,newDate:todayStr(),totalReviews:0,totalCorrect:0,setupDone:false}; save(); switchTab('today'); } };
+  main.querySelector('#reset').onclick=()=>{ if(confirm('Reset all progress, streak, and scheduling? This cannot be undone.')){ S={cards:{},newPerDay:S.newPerDay,streak:0,lastDone:null,newToday:0,newDate:todayStr(),totalReviews:0,totalCorrect:0,setupDone:false,list:LIST_ID}; save(); switchTab('today'); } };
 }
 
 function switchTab(tab){

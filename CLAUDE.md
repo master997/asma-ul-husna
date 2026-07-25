@@ -8,7 +8,7 @@ Open it in a browser and it runs.
 
 ## 1. What this app is for
 
-The user is studying the Names of Allah daily using **Jinan Yousef, *Reflecting on the Names of Allah***.
+The deck follows the well-known list of ninety-nine names narrated in **Jāmiʿ al-Tirmidhī 3507**.
 The goal is not rote memorisation. It is *iḥṣā'* — the three ascending levels scholars describe:
 
 1. **Know** the name (recognise it, know its translation)
@@ -26,7 +26,8 @@ These were each fixed after a real bug or a wrong assumption. Re-introducing the
 | Constraint | Why |
 |---|---|
 | **`localStorage` key must stay `asma_book_v2`** | The user has live progress and a day streak saved under this key. Changing it silently wipes their history. If the schema must change, migrate in place. |
-| **Name order follows Jinan Yousef's book, NOT the Tirmidhī 99** | Her book presents ~100 names across 57 thematic chapters in her own order (Al-Hādī → Al-Rashīd → Al-Rabb → Mercy names → …). An early version used the standard canonical list and surfaced names the user hadn't studied yet. `n` = her sequence number; `ch` = her chapter. |
+| **Name order is the canonical Tirmidhī 99 — never reorder it** | `n` = position in the Tirmidhī 3507 list, 1–99 (Al-Raḥmān → Al-Raḥīm → Al-Malik → … → Al-Ṣabūr). `ch`/`theme` are a browsing convenience only; they group *contiguous runs* of that order and must never be used to resequence it. The app previously followed Jinan Yousef's book ordering — see the migration note below. |
+| **`en` and `tr` must stay unique across all 99** | `answer()` finds the correct button by comparing `textContent` against `en`/`tr`. Two names sharing an English gloss makes it mark the wrong option correct. Al-Bāri' and Al-Mubdi' both rendered as "The Originator" and had to be disambiguated. |
 | **Answer options must be dark text on the parchment card** | The card is light (`--parch`). Light-on-light made options unreadable. Options use `color:#243733` on `rgba(255,255,255,.45)`. |
 | **Sessions never surface names ahead of the user's reading** | New names are introduced strictly in `n` order, capped by `newPerDay`. The setup screen seeds everything up to the user's current position. |
 | **Distractors are the confusable siblings** | The `CONFUSE` map exists so Al-Ghafūr vs Al-Ghaffār, Al-Wāḥid vs Al-Aḥad, Al-Qādir vs Al-Qadīr vs Al-Muqtadir get genuinely discriminated. Random-only distractors make the quiz trivially easy and teach nothing. |
@@ -54,9 +55,9 @@ const NAMES = [
 
 | Field | Meaning |
 |---|---|
-| `n` | Jinan Yousef's sequence number, 1–100 |
-| `ch` | her chapter number, 1–57 |
-| `theme` | her chapter title, e.g. `"Mending the Broken"` |
+| `n` | position in the Tirmidhī 99, 1–99 |
+| `ch` | thematic group number, 1–27 — browsing only |
+| `theme` | thematic group title, e.g. `"Raising and Lowering"` |
 | `ar` | Arabic script |
 | `tr` | transliteration, e.g. `"Al-Jabbār"` |
 | `en` | English meaning |
@@ -79,11 +80,24 @@ S = {
   streak, lastDone, // lastDone = "YYYY-MM-DD"
   newToday, newDate,
   totalReviews, totalCorrect,
-  setupDone
+  setupDone,
+  list              // "tirmidhi99" — which ordering S.cards keys refer to
 }
 ```
 
 Written to `localStorage["asma_book_v2"]` as JSON, debounced 120ms.
+
+### Migration off the book ordering
+
+`S.cards` is keyed by `n`, so changing the name list would silently reassign every
+saved box to the wrong name. `migrateToTirmidhi()` runs once on load whenever
+`S.list !== LIST_ID`: it maps each old key through `LEGACY_ORDER` (Yousef's 100
+transliterations, index 0 = old `n` 1) to the new `n` via transliteration match.
+77 of the 100 carry over with box and due date intact; the 23 names absent from
+the Tirmidhī list are dropped; the 22 names new to it start unseen. Streak,
+totals, and `setupDone` are untouched.
+
+`LEGACY_ORDER` exists **only** for this migration — do not use it as a name list.
 
 `Store` wraps storage with a three-tier fallback (`window.storage` → `localStorage` → in-memory) so it survives sandboxed contexts. Keep the fallback if you keep artifact compatibility; drop it if you go pure-web.
 
@@ -115,12 +129,12 @@ This is why a wrong answer drops the box by 2: it demotes a name a full stage, s
 
 | Function | Purpose |
 |---|---|
-| `renderSetup()` | first-run: "Where are you in the book?" — tap last studied name, `seedUpTo()` marks all prior names as box 2 |
+| `renderSetup()` | first-run: "Where are you up to?" — tap last studied name, `seedUpTo()` marks all prior names as box 2 |
 | `renderIntro()` | per-session plan: N to review, N new, estimated minutes, Start button |
 | `renderToday()` | the card — new-name teaching card, or a stage-appropriate quiz |
 | `answer()` | grades, recolours options, shows reveal panel with meaning + du'ā |
 | `renderDone()` | session complete, streak update, "learn more"/"practise" options |
-| `renderBrowse()` | all 100 names grouped by chapter, tap for detail |
+| `renderBrowse()` | all 99 names grouped by theme, tap for detail |
 | `renderStats()` | streak, counts per stage, accuracy, iḥṣā' explainer, settings |
 
 ---
@@ -146,16 +160,15 @@ Cards have corner rules drawn with `::before`/`::after` and 8-point star SVGs at
 
 ## 5. Content provenance — important before publishing
 
-**All `note`, `scen`, and `dua` strings were written for this app.** They are concise summaries consistent with mainstream Islamic scholarship. **They are not quoted from Jinan Yousef's book.** Her actual reflections, hadith citations, "Living with this name" sections, and du'ā appendix remain entirely in her copyrighted text.
+**All `note`, `scen`, and `dua` strings were written for this app.** They are concise summaries consistent with mainstream Islamic scholarship, not quotations from any author.
 
-What *is* derived from her work is the **selection and ordering of the 100 names and the 57 chapter themes** — that's her editorial scholarship.
+The name list itself is the enumeration in Jāmiʿ al-Tirmidhī 3507 — public domain, and the list found on virtually every poster and app. Nothing here derives from a copyrighted selection or ordering any more.
+
+Worth stating plainly somewhere in the app: the hadith affirming that Allah has ninety-nine names is sound, but **the enumerated list is most likely a narrator's addition (*mudraj*), not prophetic text**, and other enumerations exist. The `theme` groupings are this app's own editorial convenience, not scholarship.
 
 Before any public release:
 
-- Attribute clearly: "Name selection and thematic ordering follow Jinan Yousef, *Reflecting on the Names of Allah*." Link to the book; encourage buying it.
-- Do **not** paste in her prose, her chapter reflections, or her du'ā appendix.
-- Strongly consider contacting the author/publisher for permission or blessing, especially if the app is monetised. Many authors are glad to be asked.
-- Consider having the content reviewed by a qualified person before release. This is religious material and errors carry real weight.
+- Consider having the content reviewed by a qualified person. This is religious material and errors carry real weight.
 
 ---
 
@@ -173,7 +186,7 @@ Roughly in priority order:
 8. **Split the file** if it grows — `names.js` (data) / `srs.js` (logic) / `ui.js` / `styles.css`. Keep the single-file build as the shipped artifact if you like the zero-install property.
 9. **Tests** for the SRS: box progression, demotion on miss, `newToday` daily reset, streak continuity across a missed day, midnight rollover.
 10. **Verify every Arabic string** — vowel marks and hamza forms should be checked by someone fluent before release.
-11. **Second reference list** — optionally let users switch between Yousef's ordering and the standard Tirmidhī 99. The data model supports it (`n` is just an index) but the UI assumes one list.
+11. **Second reference list** — optionally let users switch back to Jinan Yousef's ordering, or add the Ibn Mājah variant. `S.list` and `LEGACY_ORDER` are the seam this would build on, but `S.cards` is keyed by a single list's `n`, so a real toggle needs per-list card keys.
 
 ## 7. Bugs worth watching
 
