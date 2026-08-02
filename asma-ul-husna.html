@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Asmā' ul-Ḥusnā — Names of Allah</title>
+<meta name="description" content="Learn the 99 Names of Allah properly — not just memorise them. A free spaced-repetition app that takes you from recognising each name, to understanding its meaning, to calling on it in du'ā.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asmā' ul-Ḥusnā — Names of Allah">
+<meta property="og:description" content="Learn the 99 Names of Allah properly — not just memorise them. A free spaced-repetition app that takes you from recognising each name, to understanding its meaning, to calling on it in du'ā.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asmā' ul-Ḥusnā — Names of Allah">
+<meta name="twitter:description" content="Learn the 99 Names of Allah properly — not just memorise them. A free spaced-repetition app that takes you from recognising each name, to understanding its meaning, to calling on it in du'ā.">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -599,12 +609,31 @@ function renderStats(){
       <h3>Settings</h3>
       <div class="set-row"><span class="lab">New names per day</span><div class="seg" id="seg"><button data-v="1">1</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
       <div class="set-row"><span class="lab">Set my place in the list</span><button class="link-btn" id="place">Change</button></div>
+      <div class="set-row"><span class="lab">Back up progress</span><button class="link-btn" id="backup">Get code</button></div>
+      <div class="set-row"><span class="lab">Restore on this device</span><button class="link-btn" id="restore">Enter code</button></div>
       <div class="set-row"><span class="lab">Reset all progress</span><button class="link-btn danger" id="reset">Reset</button></div>
       <p style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:14px">Cards return on a spaced schedule (1 → 3 → 7 → 16 → 35 → 90 days). Correct answers advance a name up the stages; a miss steps it back and brings it back tomorrow. Early reviews test recognition, then real-life scenarios, then completing du'ās.</p>
     </div></div>`;
   const seg=main.querySelector('#seg');
   [...seg.children].forEach(b=>{ if(+b.dataset.v===S.newPerDay) b.classList.add('on'); b.onclick=()=>{ S.newPerDay=+b.dataset.v; save(); renderStats(); }; });
   main.querySelector('#place').onclick=()=>renderSetup();
+  main.querySelector('#backup').onclick=()=>{
+    const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    prompt('Your backup code — copy this and save it somewhere. Paste it back in on any device to restore your progress:', code);
+  };
+  main.querySelector('#restore').onclick=()=>{
+    const code=prompt('Paste your backup code:');
+    if(code===null||code.trim()==='') return;
+    try{
+      const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+      if(!obj||typeof obj!=='object'||!('cards' in obj)) throw new Error('not a valid backup code');
+      S=obj; save();
+      alert('Progress restored.');
+      location.reload();
+    }catch(e){
+      alert("That backup code looks invalid or corrupted — your current progress hasn't been changed.");
+    }
+  };
   main.querySelector('#reset').onclick=()=>{ if(confirm('Reset all progress, streak, and scheduling? This cannot be undone.')){ S={cards:{},newPerDay:S.newPerDay,streak:0,lastDone:null,newToday:0,newDate:todayStr(),totalReviews:0,totalCorrect:0,setupDone:false,list:LIST_ID}; save(); switchTab('today'); } };
 }
 
